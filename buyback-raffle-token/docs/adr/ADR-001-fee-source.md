@@ -1,13 +1,9 @@
-# ADR-001: How are fees collected and turned into buybacks?  (OPEN, blocking)
+# ADR-001: Fee source  (RESOLVED, pending spike 1 confirmation)
 
-**Problem.** A plain ERC-20 fee-on-transfer is taken in the *token*. Swapping those tokens to the quote asset and then buying tokens back is a round trip with no net buy pressure; it just churns the pool. A real buyback needs fees in the **quote asset**.
+**Decision:** creator fees from a launchpad or bonding curve (pump.fun or Meteora DBC), paid in SOL, received by a program-controlled account (PDA).
 
-**Options**
-1. **Uniswap v4 hook** that takes the fee in the quote currency on swaps. Cleanest for real buybacks; EVM chains with v4 only.
-2. **Custom router/pool** the project controls. Flexible but fragments liquidity and aggregators may bypass it.
-3. **Token-side fee, send fee tokens straight to vaults** (no swap). Simple and cheap, but it's a redistribution, not a buyback. Be honest about that in marketing.
-4. **Fee in token, swap-and-rebuy.** Not recommended (see problem).
+**Why:** fees arrive in the quote asset, so the buyback is a real buy, not a token round trip. No custom swap hook is needed.
 
-**Leaning:** Option 1 if the target chain supports it, otherwise Option 3 with accurate wording. Decide with ADR-002.
+**To verify in spike 1:** a PDA can receive the fees; no admin key can redirect them (pump.fun's fee-sharing config has an admin); behavior at graduation to an AMM; the platform's creator fee rate. Choose pump.fun vs Meteora DBC based on the results.
 
-Also decide: do fees apply to transfers between wallets, or only DEX trades?
+**Superseded options:** Uniswap v4 hook (EVM only); DAMM v2 quote-only pool (earlier plan, replaced by the creator-fee model).

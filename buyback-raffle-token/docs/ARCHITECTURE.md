@@ -1,3 +1,5 @@
+> **Note:** this file describes the earlier EVM design. The plan of record is `docs/PRD.md` section 4 (Solana). The Merkle-range raffle idea and trust boundaries below still apply.
+
 # Architecture
 
 ## Components

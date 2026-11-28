@@ -1,27 +1,24 @@
-# Backend backlog (ordered)
+# Backend backlog (ordered by spike priority)
 
-## Phase 0: decisions (blocking)
-- [ ] Resolve ADR-001 (fee source), ADR-002 (chain), ADR-003 (snapshot trust model).
-- [ ] Legal review outcome recorded in `docs/COMPLIANCE.md`.
-- [ ] Tokenomics sheet: supply, fee %, buyback threshold, expected prize sizes at 3 market-cap scenarios.
+## Phase 0: confirm
+- [ ] Read `docs/PRD.md`; resolve the questions in section 11 that block spikes.
+- [ ] Create the Anchor workspace in `programs/` (buyback, prize_vault, raffle).
 
-## Phase 1: contracts
-- [ ] `BuybackToken`: finish exclusions, add tests for `eligibleSince` reset rules (buy, sell, transfer, partial sell).
-- [ ] Fee source per ADR-001, with hard-coded fee cap and tests.
-- [ ] `BuybackEngine`: router integration, slippage limit, min-threshold trigger, access control; fork-test against a real DEX.
-- [ ] `PrizeVault`: lifecycle tests (open -> won -> claimed / expired), swap-and-pop correctness, reentrancy.
-- [ ] `Raffle`: VRF integration (real coordinator), snapshot commit before request, claim-window expiry.
-- [ ] Invariant tests: vault balance == sum of open vaults; no path moves funds except `payout`.
-- [ ] Deploy scripts + verification; testnet deployment.
+## Phase 1: Spike 1 (fee collection) and Spike 5 (economics, in parallel)
+- [ ] Launch a devnet test coin on pump.fun and/or Meteora DBC; trade it.
+- [ ] Verify creator fees accrue in SOL on buys and sells; record fee rate.
+- [ ] Verify a PDA can receive fees; check whether any admin key can redirect them.
+- [ ] Verify behavior at graduation to an AMM.
+- [ ] Simulation notebook: prize size per draw vs. volume, cadence (15 min, hourly, daily), per-draw costs.
 
-## Phase 2: indexer
-- [ ] Event ingestion with reorg handling and persistent storage (Postgres).
-- [ ] Eligibility computation matching the contract rules exactly (shared test vectors).
-- [ ] Snapshot builder: weights, ticket ranges, Merkle tree, JSON export, IPFS pin.
-- [ ] API: vaults, entrants, proofs by address, real vs raw holder counts.
-- [ ] Operator job: build snapshot -> commit root -> request draw.
+## Phase 2: Spikes 2, 3, 4
+- [ ] Buyback crank: claim, swap, fund prize wallet; slippage and sandwich tests; rollover below minimum.
+- [ ] Indexer: owner-level aggregation, eligibility rules, 500+ scenario oracle tests, second implementation.
+- [ ] Raffle: randomness provider (ADR-004), commit-before-request, Merkle proof payout, distribution test, 96 draws/day cost.
 
-## Phase 3: hardening
-- [ ] Static analysis (Slither), fuzzing, then external audit.
-- [ ] Monitoring/alerts: failed buybacks, stuck draws, VRF funding.
-- [ ] Multisig + timelock setup, key management runbook.
+## Phase 3: go / no-go review
+
+## Phase 4: full build
+- [ ] Operator job, monitoring, dashboard, prize wallet registry.
+
+## Phase 5: audit and legal review (mainnet gate in PRD section 9)
